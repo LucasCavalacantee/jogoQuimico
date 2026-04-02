@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuimioQuest - Jogo de Quimica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-orb orb-a"></div>
+  <div class="background-orb orb-b"></div>
+
+  <main class="game-shell" aria-live="polite">
+    <header class="top-panel">
+      <div class="brand-area">
+        <p class="brand-kicker">Jogo Educativo</p>
+        <h1>QuimioQuest</h1>
+      </div>
+      <div class="top-actions">
+        <button id="start-btn" class="action-btn">Iniciar Jogo</button>
+        <button id="exit-btn" class="action-btn exit-btn" disabled>Sair do Jogo</button>
+      </div>
+    </header>
+
+    <section class="learn-card" id="learn-card">
+      <h3>Base rapida para jogar melhor</h3>
+      <p class="learn-intro">Leia este bloco antes de iniciar para revisar os conceitos que mais aparecem no quiz.</p>
+      <div class="learn-grid">
+        <article class="learn-item">
+          <h4>1) Tabela periodica</h4>
+          <p>Elementos na mesma familia (coluna) costumam ter propriedades parecidas, como valencia e reatividade.</p>
+        </article>
+        <article class="learn-item">
+          <h4>2) Eletronegatividade</h4>
+          <p>E a tendencia de atrair eletrons. Em geral, cresce da esquerda para a direita e de baixo para cima.</p>
+        </article>
+        <article class="learn-item">
+          <h4>3) Raio atomico</h4>
+          <p>Em geral, aumenta de cima para baixo e da direita para a esquerda na tabela periodica.</p>
+        </article>
+        <article class="learn-item">
+          <h4>4) Familias importantes</h4>
+          <p>Metais alcalinos: Li, Na, K. Halogenios: F, Cl, Br, I. Gases nobres: Ne, Ar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <h2>XP</h2>
+        <p id="xp-value">0</p>
+      </article>
+      <article class="stat-card">
+        <h2>Nivel</h2>
+        <p id="level-value">1</p>
+      </article>
+      <article class="stat-card">
+        <h2>Pontos</h2>
+        <p id="score-value">0</p>
+      </article>
+      <article class="stat-card streak">
+        <h2>Streak</h2>
+        <p id="streak-value">0</p>
+      </article>
+      <article class="stat-card">
+        <h2>Pulos</h2>
+        <p id="skip-value">0 / 3</p>
+      </article>
+    </section>
+
+    <section class="level-progress-wrap">
+      <div class="progress-header">
+        <span>Progresso de Nivel</span>
+        <span id="xp-next">0 / 100 XP</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="level-progress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="question-card">
+      <div class="question-top">
+        <h2 id="question-title">Clique em Iniciar para comecar!</h2>
+        <div class="timer-wrap">
+          <span class="timer-label">Tempo</span>
+          <span id="timer-value">--</span>
+        </div>
+      </div>
+
+      <div id="question-area" class="question-area"></div>
+
+      <div class="question-actions">
+        <button id="skip-btn" class="action-btn skip-btn" disabled>Pular Pergunta</button>
+      </div>
+
+      <div class="status-row">
+        <p id="feedback" class="feedback"></p>
+        <p id="round-indicator" class="round-indicator">Rodada: 0</p>
+      </div>
+    </section>
+
+    <section class="legend-card">
+      <h3>Como jogar</h3>
+      <ul>
+        <li>Acertou: ganha XP, pontos e aumenta streak.</li>
+        <li>Errou ou acabou o tempo: perde pontos e streak zera.</li>
+        <li>Respostas rapidas rendem bonus de tempo.</li>
+        <li>Dificuldade aumenta com o nivel.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
